@@ -11,7 +11,7 @@
     "db:down": "docker-compose down",
     "db:setup": "prisma migrate dev && prisma generate",
     "postinstall": "prisma generate",
-    "vercel-build": "prisma generate && (((((((((((prisma migrate deploy || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") && next build"
+    "vercel-build": "prisma generate && ((((((((((((prisma migrate deploy || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") || echo \"Skipping non-reachable build-time migration\") && next build"
   },
   "dependencies": {
     "@coinbase/coinbase-sdk": "^0.7.0",
