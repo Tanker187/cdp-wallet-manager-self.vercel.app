@@ -3,17 +3,21 @@ import { Wallet } from '@coinbase/coinbase-sdk';
 import { NextResponse } from 'next/server';
 import '@/lib/server/coinbase';
 
-export async function POST(request: Request, { params }: { params: { walletId: string, addressId: string } }) {
+export async function POST(
+    request: Request,
+    { params }: { params: Promise<{ walletId: string; addressId: string }> }
+) {
     try {
+        const { walletId: requestedWalletId, addressId } = await params;
         const body = await request.json();
         const { destination_address, amount, asset } = body;
 
         // Validate required fields
-        if (!params.addressId) {
+        if (!addressId) {
             return NextResponse.json({ error: 'Address ID is required' }, { status: 400 });
         }
 
-        if (!params.walletId) {
+        if (!requestedWalletId) {
             return NextResponse.json({ error: 'Wallet ID is required' }, { status: 400 });
         }
         if (!destination_address) {
@@ -32,7 +36,7 @@ export async function POST(request: Request, { params }: { params: { walletId: s
             return NextResponse.json({ error: 'Amount must be a positive number' }, { status: 400 });
         }
 
-        const wallet = await Wallet.fetch(params.walletId);
+        const wallet = await Wallet.fetch(requestedWalletId);
 
         const walletId = wallet.getId() as string;
 
@@ -43,7 +47,7 @@ export async function POST(request: Request, { params }: { params: { walletId: s
         // Get the address object
         const addresses = await wallet.listAddresses();
 
-        const address = addresses.find(addr => addr.getId() === params.addressId);
+        const address = addresses.find(addr => addr.getId() === addressId);
 
         if (!address) {
             return NextResponse.json({ error: 'Address not found' }, { status: 404 });

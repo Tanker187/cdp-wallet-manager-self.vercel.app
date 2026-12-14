@@ -10,10 +10,14 @@ export interface WalletResponse {
   balances: Record<string, number>;
 } 
 
-export async function GET(request: Request, { params }: { params: { walletId: string } }) {
+export async function GET(
+  request: Request,
+  { params }: { params: Promise<{ walletId: string }> }
+) {
   let walletResponse: WalletResponse;
+
   try {
-    const walletId = params.walletId;
+    const { walletId } = await params;
     const wallet = await Wallet.fetch(walletId);
     const addresses = await wallet.listAddresses();
     const addressIds = await Promise.all(addresses.map(async (address) => address.getId()));

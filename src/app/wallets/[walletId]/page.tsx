@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react';
+import { useParams } from 'next/navigation';
 import Link from "next/link";
 import { ArrowLeft, Wallet, ChevronLeft, ChevronRight } from "lucide-react";
 import { Card, CardBody, CardHeader, Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Button, Spinner, Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@nextui-org/react";
@@ -17,7 +18,9 @@ export type Wallet = {
 
 const BALANCES_PER_PAGE_OPTIONS = [5, 10, 20, 50];
 
-export default function WalletPage({ params }: { params: { walletId: string } }) {
+export default function WalletPage() {
+  const params = useParams<{ walletId: string }>();
+  const walletId = params?.walletId ?? '';
   const [wallet, setWallet] = useState<Wallet | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -28,7 +31,7 @@ export default function WalletPage({ params }: { params: { walletId: string } })
   useEffect(() => {
     async function fetchWallet() {
       try {
-        const response = await fetch(`/api/wallets/${params.walletId}`);
+        const response = await fetch(`/api/wallets/${walletId}`);
         if (!response.ok) throw new Error('Failed to fetch wallet');
         const data = await response.json();
         setWallet(data);
@@ -40,7 +43,7 @@ export default function WalletPage({ params }: { params: { walletId: string } })
       }
     }
     fetchWallet();
-  }, [params.walletId]);
+  }, [walletId]);
 
   if (loading) {
     return (
@@ -92,7 +95,7 @@ export default function WalletPage({ params }: { params: { walletId: string } })
             <Wallet size={24} className="text-blue-600" />
             <div>
               <h1 className="text-lg text-gray-800 dark:text-gray-800 font-semibold">Wallet Details</h1>
-              <p className="text-sm text-gray-500">ID: {params.walletId}</p>
+              <p className="text-sm text-gray-500">ID: {walletId}</p>
             </div>
           </div>
         </CardHeader>

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react';
+import { useParams } from 'next/navigation';
 import Link from "next/link";
 import { ArrowLeft, CreditCard, ChevronLeft, ChevronRight } from "lucide-react";
 import { Card, CardBody, CardHeader, Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, Button, Spinner, Dropdown, DropdownTrigger, DropdownMenu, DropdownItem, Tooltip } from "@nextui-org/react";
@@ -10,7 +11,10 @@ import { getOnrampBuyUrl, FundButton } from '@coinbase/onchainkit/fund';
 
 const BALANCES_PER_PAGE_OPTIONS = [5, 10, 20, 50];
 
-export default function AddressPage({ params }: { params: { walletId: string, addressId: string } }) {
+export default function AddressPage() {
+  const params = useParams<{ walletId: string; addressId: string }>();
+  const walletId = params?.walletId ?? '';
+  const addressId = params?.addressId ?? '';
   const [address, setAddress] = useState<AddressResponse | null>(null);
   const [addressLoading, setAddressLoading] = useState(true);
   const [faucetLoading, setFaucetLoading] = useState(false);
@@ -31,7 +35,7 @@ export default function AddressPage({ params }: { params: { walletId: string, ad
   const fetchAddress = async () => {
     try {
       setAddressLoading(true);
-      const response = await fetch(`/api/wallets/${params.walletId}/addresses/${params.addressId}`);
+      const response = await fetch(`/api/wallets/${walletId}/addresses/${addressId}`);
       if (!response.ok) {
         throw new Error('Failed to fetch address data');
       }
@@ -49,7 +53,7 @@ export default function AddressPage({ params }: { params: { walletId: string, ad
     fetchAddress();
     checkMainnetStatus();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params.walletId, params.addressId]);
+  }, [walletId, addressId]);
 
   const handleFaucetRequest = async () => {
     setFaucetLoading(true);
@@ -57,7 +61,7 @@ export default function AddressPage({ params }: { params: { walletId: string, ad
     setFaucetSuccess('');
 
     try {
-      const response = await fetch(`/api/wallets/${params.walletId}/addresses/${params.addressId}`, {
+      const response = await fetch(`/api/wallets/${walletId}/addresses/${addressId}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -97,7 +101,7 @@ export default function AddressPage({ params }: { params: { walletId: string, ad
         throw new Error('Transfers on mainnet is disabled. Deploy with vercel template to enable.');
       }
 
-      const response = await fetch(`/api/wallets/${params.walletId}/addresses/${params.addressId}/transfers`, {
+      const response = await fetch(`/api/wallets/${walletId}/addresses/${addressId}/transfers`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -12,11 +12,11 @@ export interface AddressResponse {
 
 export async function GET(
   request: Request,
-  { params }: { params: { walletId: string; addressId: string } }
+  { params }: { params: Promise<{ walletId: string; addressId: string }> }
 ) {
   let addressResponse: AddressResponse;
   try {
-    const { walletId, addressId } = params;
+    const { walletId, addressId } = await params;
     console.log('walletId', walletId);
     const wallet = await Wallet.fetch(walletId);
     const address = await wallet.getAddress(addressId) as WalletAddress;
@@ -45,10 +45,10 @@ export async function GET(
 
 export async function POST(
   request: Request,
-  { params }: { params: { walletId: string; addressId: string } }
+  { params }: { params: Promise<{ walletId: string; addressId: string }> }
 ) {
   try {
-    const { walletId, addressId } = params;
+    const { walletId, addressId } = await params;
 
     const wallet = await Wallet.fetch(walletId);
 
